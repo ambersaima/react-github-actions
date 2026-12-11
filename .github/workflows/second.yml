@@ -3,8 +3,7 @@ name: React CI - Multiple Jobs and Artifacts
 
 on:
   push:
-    branches:
-      - main
+    
 
 jobs:
 
@@ -75,3 +74,19 @@ jobs:
         with:
           name: react-build-files
           path: dist/
+
+  download-artifact:
+    name: Download Build Artifact
+    runs-on: ubuntu-latest
+
+    needs: build
+
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: react-build-files
+          path: downloaded-dist/
+
+      - name: Display Downloaded Files
+        run: ls -R downloaded-dist/

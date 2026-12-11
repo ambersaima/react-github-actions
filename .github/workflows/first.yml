@@ -2,8 +2,7 @@ name: React CI - Single Job
 
 on:
   push:
-    branches:
-      - main
+    
 
 jobs:
   build:
