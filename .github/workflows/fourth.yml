@@ -1,5 +1,5 @@
 
-name: React CI - Vercel Deployment
+name: React CI - Direct Vercel Deployment
 
 on:
   push:
